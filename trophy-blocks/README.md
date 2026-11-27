@@ -6,10 +6,6 @@ Files:
 
 - `trophy-blocks.gif` - white background.
 
-Files:
-
-- `trophy-blocks.gif` - white background.
-
 The loop is seamless: the last frame matches the first exactly.
 
 ## Timing (seconds from loop start)
