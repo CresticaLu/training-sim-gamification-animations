@@ -58,6 +58,22 @@ The arm starts and ends behind the torso, so the loop closes. Treat `k = 0` as "
 - The legs lean 0.6px per degree of torso tilt. The feet stay planted.
 - The torso, both arms, the face and the held block shift sideways together so the torso bottom sits on the leg tops.
 
+## Rebuilding the GIF
+
+The generator is in `source/`. It needs Python 3 with `source/requirements.txt`, and it reads the singing animation's `trophy-singing/trophy-singing.svg` for the stage, so keep the folders side by side.
+
+```bash
+cd trophy-blocks/source
+python3 -m venv venv && venv/bin/pip install -r requirements.txt
+venv/bin/python scripts/make27.py /tmp/raw.gif        # renders 120 frames into frames27/
+venv/bin/python scripts/encode.py frames27 ../trophy-blocks.gif 10
+```
+
+- `assets/` holds the exported Figma key frames (body, face and block SVGs, outlined letters).
+- `scripts/anim.py` and `scripts/smooth.py` build and interpolate the scenes. `scripts/make27.py` has the timeline and constants.
+- `scripts/encode.py` writes the final GIF: one shared palette, ordered dithering, frame differencing.
+- Running these produces the committed GIF exactly.
+
 ## Notes
 - The 6px arm offset, the 0.42 - 0.58 switch window, brow offsets, leg lean and front-face tweaks are additions, not taken from the source key frames.
 - The block spin is a flat in-plane spin, not a 3D tumble.
