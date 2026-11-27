@@ -15,6 +15,10 @@ Both are 723x416, 4.00s seamless loops at 30fps on the same stage, so they work 
 
 `trophy-blocks.gif` is a 4.00s looping animation (723x416, 30fps, 120 frames). The trophy turns to the side, picks up block C, throws it, C spins once and lands back on the stack, and the trophy turns back to the front.
 
+Files:
+
+- `trophy-blocks.gif` - white background.
+
 The loop is seamless: the last frame matches the first exactly.
 
 ## Timing (seconds from loop start)
