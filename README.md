@@ -1,3 +1,16 @@
+# Training sim gamification animations
+
+Looping trophy mascot animations for the training simulator.
+
+| Animation | Folder / file | What happens |
+|---|---|---|
+| Trophy singing | [`trophy-singing/`](trophy-singing/README.md) | The trophy turns to the mic, tips it toward its mouth, sings, then turns back. GIF, SVG and WebP. |
+| Trophy blocks | [`trophy-blocks.gif`](#trophy-blocks-animation) | The trophy picks up block C, throws it, and it lands back on the stack. GIF. |
+
+Both are 723x416, 4.00s seamless loops at 30fps on the same stage, so they work as a set.
+
+---
+
 # Trophy blocks animation
 
 `trophy-blocks.gif` is a 4.00s looping animation (723x416, 30fps, 120 frames). The trophy turns to the side, picks up block C, throws it, C spins once and lands back on the stack, and the trophy turns back to the front.
