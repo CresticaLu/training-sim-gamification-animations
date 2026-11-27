@@ -14,7 +14,7 @@ cp "$ROOT/scripts/armlib.py" "$W/armlib.py"
 "$PY" -W ignore "$ROOT/scripts/palefade2.py"    "$W"       # 2) fade the pale outer arm edge evenly         (fig13 -> fig16)
 "$PY" -W ignore "$ROOT/scripts/alignframes3.py" "$W"       # 3) align every cup to the rest frame           (fig16 -> fig16a)
 "$PY" -W ignore "$ROOT/scripts/fixstatic3.py"   "$W"       # 4) torso/legs/face background identical        (fig16a -> fig17)
-"$PY" -W ignore "$ROOT/scripts/assemble11.py"   "$W"       # 5) timeline, jumps, shadow, MP4 + GIF
-cp "$W/trophy_guy_loop_v12.mp4" "$ROOT/../positive-animation.mp4"
-cp "$W/trophy_guy_loop_v12.gif" "$ROOT/../positive-animation.gif"
+"$PY" -W ignore "$ROOT/scripts/assemble14.py"   "$W"       # 5) timeline, jumps, shadow, MP4 + GIF
+cp "$W/trophy_guy_loop_v15.mp4" "$ROOT/../positive-animation.mp4"
+cp "$W/trophy_guy_loop_v15.gif" "$ROOT/../positive-animation.gif"
 echo "done -> $ROOT/../positive-animation.mp4 and .gif"

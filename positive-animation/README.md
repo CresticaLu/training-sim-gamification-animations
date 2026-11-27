@@ -15,9 +15,9 @@ The loop is seamless: the last frame matches the first exactly.
 |---|---|
 | 0 - 0.25s | Rest pose. |
 | 0.25 - 0.58s | Arms raise: 20 frames through the in-between poses, eased, the face smiles. |
-| 0.58 - 0.75s | Crouch before the jump (squash and stretch). |
-| 0.75 - 1.82s | Two jumps, 95px high, arms waving through 16 wave phases. Shadow stays on the ground. |
-| 1.82s | Touch-down: landing squash. The arms start lowering. |
+| 0.58 - 0.75s | Crouch before the jump (gentle squash). |
+| 0.75 - 1.82s | Two jumps, 95px high. The raised arms open slightly at the top of each jump: a 5 degree rotation about each shoulder, one slow flap per jump, back to the plain arms-up pose on landing. Gentle stretch in the air. The shadow stays on the ground. |
+| 1.82s | Touch-down: gentle landing squash. The arms start lowering. |
 | 1.82 - 2.38s | Arms lower over 0.57s with a slow start (`0.5*t^1.6 + 0.5*smoothstep(t)`). |
 | about 2.05 - 2.38s | The face starts changing once the arms are 40% of the way down, so it does not move at the same time as the arms. |
 | 2.38s - end | Rest pose, then the loop restarts. |
@@ -48,7 +48,7 @@ PYTHON=venv/bin/python ./run_all.sh           # writes ../positive-animation.mp4
 | 2 | `scripts/palefade2.py` | fades the pale outer arm edge evenly |
 | 3 | `scripts/alignframes3.py` | aligns the cup of every frame to the rest frame |
 | 4 | `scripts/fixstatic3.py` | locks torso, legs, feet and face background identical in every frame |
-| 5 | `scripts/assemble11.py` | timeline, jumps with squash and stretch, shadow, MP4 and GIF |
+| 5 | `scripts/assemble14.py` | timeline, jumps with gentle squash and stretch, subtle arm flap, shadow, MP4 and GIF |
 
 `scripts/armlib.py` is the shared helper (arm masks and arm-relative coordinates).
 
@@ -60,4 +60,5 @@ PYTHON=venv/bin/python ./run_all.sh           # writes ../positive-animation.mp4
 ## Notes
 - This animation is 800x800 on a plain white background, not the 723x416 stage the other two use.
 - The jump height, squash and stretch, crouch and landing settle are added by the assemble script, not drawn in Figma.
-- The jump poses reuse your `wave 9-12` frames; `wave 13` is a duplicate of `wave 9`.
+- The arm flap during the jumps is a small rotation of the arms-up pose (`w9`) about the shoulders, not a cycle through the other wave frames (`w10-w13` are not used).
+- Tuning knobs at the top of `scripts/assemble14.py`: `SQUASH` (scale of all squash and stretch, 0.5 now, 1.0 was the original amount), `WAVE_DEG` (peak arm rotation, 5.0) and `WAVE_PERIOD` (frames per flap, 32), plus `JH` (jump height in px, 95) in the jump loop.
