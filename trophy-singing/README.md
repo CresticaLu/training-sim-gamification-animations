@@ -64,6 +64,24 @@ The arm starts and ends behind the torso, so the loop closes.
 - Two bursts, starting at 0.90s and 2.05s, one per 3 -> 4 singing move.
 - Each dash lives 0.85s: pops in with a small overshoot, drifts 14px outward along its own direction, then fades out with a smootherstep. Dashes in a burst start 0.05s apart.
 
+## Rebuilding
+
+The generator is in `source/`. It needs Python 3 with `source/requirements.txt`, and Node with `playwright-core` and its Chromium to render the frames.
+
+```bash
+cd trophy-singing/source
+python3 -m venv venv && venv/bin/pip install -r requirements.txt
+npm install playwright-core && npx playwright-core install chromium
+PATH="$PWD/venv/bin:$PATH" scripts/build.sh /tmp/singing-out
+```
+
+- `assets/figma-frames/` holds the six key frames exported from Figma as SVG (training simulator file `B5tJUlNnKbbjVfxH44nqNl`, nodes `15715:8718`, `15715:8722`, `15715:8763`, `15715:8825`, `15715:8859`, `15715:8889`). `assets/figma-frames-new-mouth/` has key frames 3 and 4 with the new open mouth, which is the only part read from them.
+- `scripts/build_svg.py` matches the parts across frames and builds the animated SVG: the `k(t)` turn, arm layering, mic tilt, mouth morph, sound lines and stage. Every timing above is a constant in that file and can be overridden with an environment variable.
+- `scripts/capture.cjs` renders the SVG frame by frame at 30fps. `scripts/make_gif.py` and `scripts/make_webp.py` write the GIF and WebP. `scripts/build.sh` runs all of it.
+- Running these produces the committed SVG, GIF and WebP exactly.
+- The stage frame (position and scale reference) is Figma node `15741:3724`, and the sound lines are node `15741:3754`.
+- `build_svg.py` was grown step by step while iterating, so it still has some code paths that are no longer used (the old whole-handle pull, the older uniform-keyframe timing). The active path is the `k(t)` model, on by default. Frames are matched by layer name, so keep the names if you re-export from Figma.
+
 ## Notes
 - The 6.5px arm offset, the mic lean, the head tilt angle, the hand rotation and the sound-line motion are additions, not taken from the source key frames.
 - Key frames 1, 3 and 4 are used exactly. Frame 6 matches frame 1.
