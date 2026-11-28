@@ -4,7 +4,7 @@ import smooth, smooth2, anim
 from anim import fmt
 import numpy as np
 from PIL import Image
-OUT=sys.argv[1]; N=120; FPS=30
+OUT=sys.argv[1] if len(sys.argv)>1 else None; N=120; FPS=30
 E=np.eye(5)
 WIND=0.55*E[1]+0.45*E[2]          # arm cocks back/down a little from the 2.3 pose
 OVER=1.35*E[2]-0.35*E[1]          # swings past the 2.3 pose (same direction as 2.2 -> 2.3)
@@ -95,29 +95,35 @@ def scene(wT,p3,wF,bd=0.0,fr=0.0,t=0.0):
               f'<g transform="translate(0 {fmt(r["dyC"])}) rotate({fmt(r["thC"])} {PIV_C[0]} {PIV_C[1]})">'+b3+'</g></g></g>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{anim.W}" height="{anim.H}" viewBox="0 0 {anim.W} {anim.H}">'
             f'{anim.STAGE}<g transform="translate({anim.OFFSET[0]} {anim.OFFSET[1]})">{content}</g></svg>')
-frames=[]
-os.makedirs(anim.ROOT+'/frames27',exist_ok=True)
-for i in range(N):
+def frame_scene(i):
     t=i/FPS; p3=c_pose(t,WT[i])
     if t<T_REL: p3=(p3[0]+upper_shift(WT[i]),)+tuple(p3[1:])
-    im=anim.render(scene(WT[i],p3,face_w(t),brow_dy(t),front_amt(t),t))
-    bg=Image.new('RGBA',im.size,anim.BG+(255,)); bg.alpha_composite(im)
-    rgb=bg.convert('RGB'); rgb.save(f'{anim.ROOT}/frames27/f{i:03d}.png'); frames.append(rgb)
-sample=Image.new('RGB',(anim.W,anim.H*30))
-for k,i in enumerate(range(0,N,4)): sample.paste(frames[i],(0,k*anim.H))
-pal=sample.quantize(colors=256,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE)
-q=[f.quantize(palette=pal,dither=Image.Dither.NONE) for f in frames]
-durs=[3,3,4]*(N//3)
-def single(im):
-    b=io.BytesIO(); im.save(b,format='GIF',optimize=False); return b.getvalue()
-first=single(q[0]); gct=3*2**((first[10]&7)+1); head=first[:13+gct]
-out=bytearray(head)+b'\x21\xff\x0bNETSCAPE2.0\x03\x01\x00\x00\x00'
-for im,d in zip(q,durs):
-    data=single(im); assert data[13:13+gct]==head[13:13+gct]
-    body=bytearray(data[13+gct:-1]); k=0
-    while body[k]==0x21:
-        k+=2
-        while body[k]!=0: k+=body[k]+1
-        k+=1
-    out+=bytes([0x21,0xf9,0x04,0x04,d,0,0,0])+bytes(body[k:])
-out+=b'\x3b'; open(OUT,'wb').write(out); print('saved',len(out),'g',round(g),'tp',round(tp,2))
+    return scene(WT[i],p3,face_w(t),brow_dy(t),front_amt(t),t)
+def main():
+    frames=[]
+    os.makedirs(anim.ROOT+'/frames27',exist_ok=True)
+    for i in range(N):
+        im=anim.render(frame_scene(i))
+        bg=Image.new('RGBA',im.size,anim.BG+(255,)); bg.alpha_composite(im)
+        rgb=bg.convert('RGB'); rgb.save(f'{anim.ROOT}/frames27/f{i:03d}.png'); frames.append(rgb)
+    sample=Image.new('RGB',(anim.W,anim.H*30))
+    for k,i in enumerate(range(0,N,4)): sample.paste(frames[i],(0,k*anim.H))
+    pal=sample.quantize(colors=256,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE)
+    q=[f.quantize(palette=pal,dither=Image.Dither.NONE) for f in frames]
+    durs=[3,3,4]*(N//3)
+    def single(im):
+        b=io.BytesIO(); im.save(b,format='GIF',optimize=False); return b.getvalue()
+    first=single(q[0]); gct=3*2**((first[10]&7)+1); head=first[:13+gct]
+    out=bytearray(head)+b'\x21\xff\x0bNETSCAPE2.0\x03\x01\x00\x00\x00'
+    for im,d in zip(q,durs):
+        data=single(im); assert data[13:13+gct]==head[13:13+gct]
+        body=bytearray(data[13+gct:-1]); k=0
+        while body[k]==0x21:
+            k+=2
+            while body[k]!=0: k+=body[k]+1
+            k+=1
+        out+=bytes([0x21,0xf9,0x04,0x04,d,0,0,0])+bytes(body[k:])
+    out+=b'\x3b'; open(OUT,'wb').write(out); print('saved',len(out),'g',round(g),'tp',round(tp,2))
+
+if __name__=='__main__':
+    main()
