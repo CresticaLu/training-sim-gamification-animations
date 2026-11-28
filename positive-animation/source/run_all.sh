@@ -14,8 +14,8 @@ cp "$ROOT/scripts/armlib.py" "$W/armlib.py"
 "$PY" -W ignore "$ROOT/scripts/palefade2.py"    "$W"       # 2) fade the pale outer arm edge evenly         (fig13 -> fig16)
 "$PY" -W ignore "$ROOT/scripts/alignframes3.py" "$W"       # 3) align every cup to the rest frame           (fig16 -> fig16a)
 "$PY" -W ignore "$ROOT/scripts/fixstatic3.py"   "$W"       # 4) torso/legs/face background identical        (fig16a -> fig17)
-"$PY" -W ignore "$ROOT/scripts/assemble28.py"   "$W"       # 5) timeline, arm pumps, shadow, MP4 + GIF      (-> out30/ frames)
-"$PY" -W ignore "$ROOT/scripts/build_svg.py" "$W/out30" "$ROOT/../positive-animation.svg" 60 800 90   # 6) self-playing SVG
-cp "$W/trophy_guy_loop_v29.mp4" "$ROOT/../positive-animation.mp4"
-cp "$W/trophy_guy_loop_v29.gif" "$ROOT/../positive-animation.gif"
+"$PY" -W ignore "$ROOT/scripts/assemble33.py"   "$W"       # 5) timeline, arm pumps, shadow, MP4 + GIF      (-> out35/ frames)
+"$PY" -W ignore "$ROOT/scripts/build_svg.py" "$W/out35" "$ROOT/../positive-animation.svg" 60 800 90   # 6) self-playing SVG
+cp "$W/trophy_guy_loop_v34.mp4" "$ROOT/../positive-animation.mp4"
+cp "$W/trophy_guy_loop_v34.gif" "$ROOT/../positive-animation.gif"
 echo "done -> $ROOT/../positive-animation.mp4 / .gif / .svg"
