@@ -5,6 +5,7 @@
 Files:
 
 - `trophy-blocks.gif` - white background.
+- `trophy-blocks.svg` - transparent, animated with SMIL (4s, loops forever), no fonts, images or external dependencies. Use this one in the product.
 
 The loop is seamless: the last frame matches the first exactly.
 
@@ -67,11 +68,13 @@ cd trophy-blocks/source
 python3 -m venv venv && venv/bin/pip install -r requirements.txt
 venv/bin/python scripts/make27.py /tmp/raw.gif        # renders 120 frames into frames27/
 venv/bin/python scripts/encode.py frames27 ../trophy-blocks.gif 10
+venv/bin/python scripts/export_svg.py ../trophy-blocks.svg
 ```
 
 - `assets/` holds the exported Figma key frames (body, face and block SVGs, outlined letters).
 - `scripts/anim.py` and `scripts/smooth.py` build and interpolate the scenes. `scripts/make27.py` has the timeline and constants.
 - `scripts/encode.py` writes the final GIF: one shared palette, ordered dithering, frame differencing.
+- `scripts/export_svg.py` samples the same 120 frames and writes each changing value (paths, transforms, gradients, filter regions) as one SMIL animation with 121 evenly spaced values over 4s.
 - Running these produces the committed GIF exactly.
 
 ## Notes
