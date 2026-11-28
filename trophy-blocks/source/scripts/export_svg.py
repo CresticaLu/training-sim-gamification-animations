@@ -161,7 +161,12 @@ def main():
                         kept.append(f'{fn}({series[0]})')
                         continue
                     prefix_static = False
-                    series = series + [series[0]]
+                    close = series[0]
+                    if fn == 'rotate':
+                        first = series[0].split()
+                        turns = round((float(series[-1].split()[0]) - float(first[0])) / 360)
+                        close = ' '.join([f'{float(first[0]) + 360 * turns:.4f}'] + first[1:])
+                    series = series + [close]
                     sv = ';'.join(short(s) for s in series)
                     if len(set(series)) == 1:
                         sv = short(series[0])
